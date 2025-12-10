@@ -1,65 +1,208 @@
-import Image from "next/image";
+"use client";
+
+import { CalendarDays, StickyNote, School, Bot } from "lucide-react";
+import { useState } from "react";
+import Achievementlevels from "./components/Academic achievement standard+/Achievement levels(1.1)";
+import Achievementinclassroom from "./components/Academic achievement standard+/Achievementinclassroom ";
+import FairnesAchievment from "./components/Academic achievement standard+/FairnesAchievment";
+import StandardOneForm from "./components/Academic achievement standard+/standerdOneForm";
+import AchievementlevelsTime from "./components/Standard of academic progress/AchievementLevelsTime(1.2)";
+import AcademicProgress from "./components/Standard of academic progress/AcademicProgress";
+import StudentsWithSpecialNeeds from "./components/Standard of academic progress/StudentsWithSpecialNeeds";
+import StandardTowForm from "./components/Standard of academic progress/StudentTowForm";
+import SelfLearningSkills from "./components/Learning Skills Standard/SelfLearningSkills";
+import CooperativeLearningSkills from "./components/Learning Skills Standard/CooperativeLearningSkills";
+import HighrOrderSkills from "./components/Learning Skills Standard/HighrOrderSkills";
+import ApplyingLearningInLife from "./components/Learning Skills Standard/ApplyingLearningInLife";
+import DigitalSkills from "./components/Learning Skills Standard/DigitalSkills";
+import ReadingCulture from "./components/Learning Skills Standard/ReadingCulture";
+import StudentThreeForm from "./components/Learning Skills Standard/StudentThreeForm";
+import FinalSection from "./components/FinalSection";
+import Footer from "./components/Footer";
 
 export default function Home() {
+  interface FormData {
+    school: string;
+    date: string;
+  }
+
+  const [formData, setFormData] = useState<FormData>({
+    school: "",
+    date: new Date().toISOString().split("T")[0],
+  });
+
+  const schools = [
+    "الوسطى للتعليم الأساسي",
+    "هيما للتعليم الأساسي",
+    "أبو مضابي للتعليم الأساسي",
+    "المعارف للتعليم الأساسي",
+    "ريما للتعليم الأساسي",
+    "الغبرة الجنوبية للتعليم الأساسي",
+    "هيتام للتعليم الأساسي",
+    "الشموخ للتعليم الأساسي",
+    "الكحل للتعليم الأساسي",
+    "الخضراء للتعليم الأساسي",
+    "اللكبي للتعليم الأساسي",
+    "صوقرة للتعليم الأساسي",
+    "بحر العرب للتعليم الأساسي",
+    "الدقم للتعليم الأساسي",
+    "ظهر للتعليم الأساسي",
+    "رأس مدركة للتعليم الأساسي",
+    "مسيرة الخير للتعليم الأساسي",
+    "صراب للتعليم الأساسي",
+    "محوت للتعليم الأساسي",
+    "حج للتعليم الأساسي",
+    "11 يناير للتعليم الأساسي",
+    "النور للتعليم الأساسي",
+    "خلوف للتعليم الأساسي",
+    "قلعة العلم للتعليم الأساسي",
+    "الجوبة للتعليم الأساسي",
+    "مديرة للتعليم الأساسي",
+    "وادي السيل للتعليم الأساسي",
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main
+      className="min-h-screen flex justify-center items-start p-6"
+      style={{ backgroundColor: "var(--color-background)" }}
+    >
+      <div
+        className="w-full max-w-6xl min-h-screen shadow-xl rounded-2xl p-6"
+        style={{
+          backgroundColor: "var(--color-card)",
+          borderColor: "var(--color-text)",
+        }}
+      >
+        <div className="max-w-4xl mx-auto">
+          <div
+            className="rounded-2xl p-8 mb-6 shadow-lg"
+            style={{ backgroundColor: "var(--color-header)", color: "white" }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <h1 className="text-3xl font-bold text-center mb-2 flex items-center justify-center gap-2">
+              <StickyNote
+                className="w-8 h-8"
+                style={{ color: "var(--color-background)" }}
+              />
+              نموذج تقرير مجال الإنجاز الدراسي
+            </h1>
+            <p
+              className="text-center"
+              style={{ color: "var(--color-background + 80%)" }}
+            >
+              مبادرة: معيار الرقمية — رقمنة مرفقات فرق الإشراف التربوي بمحافظة
+              الوسطى
+            </p>
+          </div>
+
+          <div
+            className="text-center p-6 rounded-2xl text-2xl font-bold h-[80px]"
+            style={{ backgroundColor: "var(--color-header)", color: "white" }}
           >
-            Documentation
-          </a>
+            <h2>البيانات الأساسية</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 mt-8 gap-4 mb-6">
+            <div>
+              <label
+                className="block font-bold mb-2 flex items-center gap-2"
+                style={{ color: "var(--color-text)" }}
+              >
+                <CalendarDays
+                  size={30}
+                  style={{ color: "var(--color-text)" }}
+                />
+                التاريخ
+              </label>
+              <input
+                type="date"
+                value={formData.date}
+                onChange={(e) =>
+                  setFormData({ ...formData, date: e.target.value })
+                }
+                className="w-full p-3 rounded-lg"
+                style={{ border: `1px solid var(--color-text)` }}
+              />
+            </div>
+
+            <div>
+              <label
+                className="block font-bold mb-2 flex items-center gap-2"
+                style={{ color: "var(--color-text)" }}
+              >
+                <School size={30} style={{ color: "var(--color-text)" }} />
+                المدرسة
+              </label>
+              <select
+                value={formData.school}
+                onChange={(e) =>
+                  setFormData({ ...formData, school: e.target.value })
+                }
+                className="w-full p-3 rounded-lg"
+                style={{ border: `1px solid var(--color-text)` }}
+              >
+                <option value="">اختر المدرسة</option>
+                {schools.map((school, idx) => (
+                  <option key={idx} value={school}>
+                    {school}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+        <div
+          className="text-center p-6 rounded-2xl h-[80px] max-w-4xl m-auto font-bold 
+                text-[12px] sm:text-[14px] md:text-[16px] lg:text-2xl"
+          style={{ backgroundColor: "var(--color-header)", color: "white" }}
+        >
+          <h3>معيار التحصيل الدراسى</h3>
+        </div>
+        {/*Academic achievement standard+  */}
+        <Achievementlevels />
+        <Achievementinclassroom />
+        <FairnesAchievment />
+        <StandardOneForm />
+        {/* ################ */}
+        {/*Standard of academic progress*/}
+        <div
+          className="text-center p-6 rounded-2xl h-[80px] max-w-4xl m-auto font-bold 
+                text-[12px] sm:text-[14px] md:text-[16px] lg:text-2xl"
+          style={{ backgroundColor: "var(--color-header)", color: "white" }}
+        >
+          <h3>معيار التقدم الدراسى</h3>
+        </div>
+        <AchievementlevelsTime />
+        <AcademicProgress />
+        <StudentsWithSpecialNeeds />
+        <StandardTowForm />
+        {/* ######################### */}
+        {/* Learning Skills Standard */}
+        <div
+          className="text-center p-6 rounded-2xl h-[80px] max-w-4xl m-auto font-bold 
+                text-[12px] sm:text-[14px] md:text-[16px] lg:text-2xl"
+          style={{ backgroundColor: "var(--color-header)", color: "white" }}
+        >
+          <h3>معيار مهارات التعلم</h3>
+        </div>
+        <SelfLearningSkills />
+        <CooperativeLearningSkills />
+        <HighrOrderSkills />
+        <ApplyingLearningInLife />
+        <DigitalSkills />
+        <ReadingCulture />
+        <StudentThreeForm />
+        {/* ################ */}
+        <div
+          className="text-center p-6 rounded-2xl h-[80px] max-w-4xl m-auto font-bold 
+                text-[12px] sm:text-[14px] md:text-[16px] lg:text-2xl"
+          style={{ backgroundColor: "var(--color-header)", color: "white" }}
+        >
+          <h3>التوصيات</h3>
+        </div>
+        <FinalSection/>
+       <Footer/>
+      </div>
+      
+    </main>
   );
 }
